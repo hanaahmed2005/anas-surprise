@@ -61,3 +61,65 @@ body{background:radial-gradient(circle at 82% 16%,#fffbe8 0 34px,#fff6c955 38px,
 #bubble::after{content:"";position:absolute;top:100%;left:calc(50% - 10px);border:10px solid #0000;border-top-color:#fff8e7}
 
 #letter{unicode-bidi:plaintext;text-align:start;width:100%;background:#081330cc;padding:20px;border-radius:16px}
+
+/* صفحة اللعبة */
+body.play{background:linear-gradient(#2b1855,#8a4a8f 55%,#f2a285)}
+body.play #decor,body.end #decor,body.end #snow{display:none}
+body.play::after,body.end::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body.play::after{background:url(images/snowman.svg) right 2% bottom 10px/auto clamp(200px,48vh,460px) no-repeat,url(images/snowman.svg) left 4% bottom 30px/auto clamp(90px,20vh,180px) no-repeat,radial-gradient(70% 90px at 50% 100%,#fff 98%,#0000)}
+body.play,body.end{padding-bottom:clamp(180px,30vh,300px)}
+/* البيت الدافي */
+body.end{background:radial-gradient(circle at 20% 80%,#ff9d3c66,#0000 55%),repeating-linear-gradient(90deg,#7a2f2a 0 40px,#6d2824 40px 80px)}
+body.end::after{background:url(images/cookies.svg) top/clamp(220px,30vw,300px) auto repeat-x,url(images/fire.svg) left 0 bottom 30px/clamp(175px,28vw,330px) auto no-repeat,linear-gradient(#0000 calc(100% - 50px),#4a2b17 0)}
+body.end{padding-top:130px}
+#end #letter{background:#fff6e3;color:#3a1f14;box-shadow:0 12px 30px #0007}
+
+/* ترتيب أول صفحة عشان كل حاجة تبان */
+#waiting{gap:6px}
+#waiting .scene{height:clamp(120px,22vh,200px)}
+#waiting .gift{scale:.7}
+#waiting #buddy{height:clamp(110px,21vh,190px);width:auto;margin:0}
+#waiting h1{font-size:clamp(1.4rem,4.5vh,2.4rem);text-shadow:0 2px 8px #000}
+#waiting #clock{font-size:clamp(1.6rem,7vh,3.6rem);line-height:1.3;text-shadow:0 2px 8px #000}
+#trees{height:clamp(90px,17vh,200px)}
+body:not(.play):not(.end){padding-top:44px;padding-bottom:clamp(80px,15vh,170px)}
+@media(max-width:600px){body.play::after{background-size:auto 170px,auto 100px,auto}}
+
+/* أوضة واقعية أكتر */
+body.end{background:radial-gradient(ellipse at 15% 85%,#ffae4a77,#0000 55%),radial-gradient(ellipse at center,#0000 40%,#000a),repeating-linear-gradient(90deg,#4d2421 0 3px,#5c2c27 3px 46px)}
+body.end::after{background:url(images/cookies.svg) top/clamp(220px,30vw,300px) auto repeat-x,url(images/fire.svg) left 0 bottom 30px/clamp(175px,28vw,330px) auto no-repeat,repeating-linear-gradient(90deg,#0000 0 118px,#0006 118px 120px) bottom/100% 75px no-repeat,linear-gradient(#7a4a28,#2e180a) bottom/100% 75px no-repeat,url(images/window.svg) center bottom 40%/clamp(150px,22vw,280px) auto no-repeat}
+#end #letter{position:relative;background:linear-gradient(135deg,#fffaf0,#f1e2c4)}
+
+/* خلفية اللعبة */
+body.play{background:url(images/winter.svg) center bottom/cover fixed #020617}
+body.play::after{background:url(images/snowman.svg) right 2% bottom 10px/auto clamp(200px,48vh,460px) no-repeat,url(images/snowman.svg) left 4% bottom 30px/auto clamp(90px,20vh,180px) no-repeat}
+@media(max-width:600px){body.play::after{background-size:auto 170px,auto 100px}}
+
+/* الرسالة على ورقة */
+#end.panel{width:min(600px,100%);margin:auto}
+#end #letter{width:100%;min-height:420px;padding:3em 2.4em 4em;border-radius:3px;rotate:-.6deg;
+  font:1.15rem/2.1em Kalam,'Aref Ruqaa',cursive;color:#2b2140;
+  background:radial-gradient(ellipse at center,#0000 55%,#a9793a40),repeating-linear-gradient(#0000 0 calc(2.1em - 1px),#8aa0c255 calc(2.1em - 1px) 2.1em) 0 3em,#f8f0da;
+  box-shadow:0 2px 3px #0006,0 22px 45px #000a,inset 0 0 40px #b88a4a33}
+#end #letter::after{content:"🎄";position:absolute;bottom:14px;left:50%;translate:-50% 0;width:56px;height:56px;line-height:56px;border-radius:50%;font-size:24px;
+  background:radial-gradient(circle at 35% 30%,#d8424f,#7d0f1c);box-shadow:0 3px 6px #0007,inset 0 0 0 5px #0002}
+/* إضاءة وخشب للأوضة */
+body.end{background:radial-gradient(ellipse at 12% 85%,#ffae4a88,#0000 50%),radial-gradient(ellipse at 50% 40%,#ffd9a022,#0000 45%),radial-gradient(ellipse at center,#0000 35%,#000d),
+  linear-gradient(#0000 68%,#2a140b 68% 69%,#0000 69%),repeating-linear-gradient(90deg,#0000 0 88px,#0004 88px 92px,#ffffff0d 92px 94px),repeating-linear-gradient(90deg,#3d1f1c 0 2px,#4a2724 2px 23px,#44231f 23px 46px) #44231f;background-attachment:fixed}
+body.end::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 10% 90%,#ff8a2a66,#0000 40%);animation:flicker 1.3s ease-in-out infinite alternate}
+@keyframes flicker{30%{opacity:.55}60%{opacity:.95}100%{opacity:.7}}
+
+/* البيانو والختم */
+#piano{position:fixed;right:0;bottom:30px;z-index:-1;pointer-events:none;width:clamp(175px,28vw,330px);aspect-ratio:1;background:url(images/piano.svg) center/contain no-repeat;transform-origin:50% 100%}
+#piano b{position:absolute;top:8%;left:20%;font-size:32px;color:#ffd978;text-shadow:0 0 10px #ffb347;opacity:0}
+#piano b:nth-child(2){left:45%;animation-delay:.7s!important}
+#piano b:nth-child(3){left:68%;animation-delay:1.4s!important}
+.playing #piano{animation:sway .55s ease-in-out infinite alternate}
+.playing #piano b{animation:note 2.1s linear infinite}
+@keyframes sway{from{transform:scale(1,1) rotate(-.7deg)}to{transform:scale(1.02,.975) rotate(.7deg)}}
+@keyframes note{15%{opacity:1}100%{opacity:0;translate:-20px -130px;rotate:-20deg}}
+#end #letter{position:relative;margin-bottom:40px;padding-bottom:5em}
+#end #letter::after{content:none}
+#end #letter.done::after{content:"H & A";position:absolute;left:auto;right:28px;bottom:-26px;translate:none;rotate:-10deg;width:82px;height:80px;line-height:80px;text-align:center;
+  font:700 19px/80px Georgia,serif;color:#f7c9c4;text-shadow:0 -1px 1px #4a050d;direction:ltr;border-radius:47% 53% 45% 55%/55% 46% 54% 45%;
+  background:radial-gradient(circle at 35% 30%,#d94a55,#9c1424 55%,#6e0814);box-shadow:0 5px 9px #0008,inset 0 0 0 7px #8d1020,inset 0 0 0 9px #e0646e88}

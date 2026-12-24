@@ -3,7 +3,7 @@ const preview = new URLSearchParams(location.search).get("preview") === CONFIG.p
 let target = new Date(CONFIG.openAt).getTime(), opened = false, screen = "waiting";
 
 function show(id) {
-  screen = id;
+  screen = id; document.body.className = id;
   for (const s of ["waiting", "play", "end"]) $("#" + s).hidden = s !== id;
   scrollTo(0, 0);
 }
@@ -73,25 +73,44 @@ function step() {
   foes = foes.filter(f => !f.dead);
   if (p.x > 3040) finish();
 }
+const img = src => Object.assign(new Image(), { src });
+const forest = img("images/scene.svg"), snowman = img("images/snowman.svg");
+const grad = (y1, y2, a, b) => { const l = g.createLinearGradient(0, y1, 0, y2); l.addColorStop(0, a); l.addColorStop(1, b); return l; };
+function orb(x, y, r, color) {
+  const l = g.createRadialGradient(x, y, 0, x, y, r); l.addColorStop(0, color); l.addColorStop(1, "#0000");
+  g.fillStyle = l; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+}
 function draw() {
-  const cam = Math.max(0, Math.min(p.x - 250, 2560));
-  g.fillStyle = "#1b1f5e"; g.fillRect(0, 0, 640, 360);
-  g.fillStyle = "#fff";
-  for (let i = 0; i < 60; i++) g.fillRect((i * 97 - cam * .2 % 640 + 640) % 640, (i * 53 + performance.now() / 30) % 310, 3, 3);
+  const cam = Math.max(0, Math.min(p.x - 250, 2560)), now = performance.now();
+  g.fillStyle = grad(0, 360, "#050b22", "#5b7db1"); g.fillRect(0, 0, 640, 360);
+  orb(540, 60, 80, "#fff6c977"); orb(540, 60, 24, "#fffdf0");
+  g.globalAlpha = .55; for (let x = -(cam * .25 % 900); x < 640; x += 900) g.drawImage(forest, x, 90, 900, 240);
+  g.globalAlpha = 1;
+  for (let i = 0; i < 90; i++) orb((i * 97 + Math.sin(now / 900 + i) * 12 - cam * .4 % 640 + 640) % 640, (i * 53 + now / (25 + i % 20)) % 360, 1 + i % 3, "#fff");
   g.save(); g.translate(-cam, 0);
   for (const s of solids) {
-    g.fillStyle = "#8a4b2a"; g.fillRect(s.x, s.y, s.w, s.h);
-    g.fillStyle = "#1f9e78"; g.fillRect(s.x + 6, s.y + 8, s.w - 6, 4);
-    g.fillStyle = "#fff"; g.fillRect(s.x, s.y, s.w, 8);
+    g.fillStyle = grad(s.y, s.y + s.h, "#6b4a3a", "#21140f"); g.fillRect(s.x, s.y, s.w, s.h);
+    for (let x = s.x + 8; x < s.x + s.w - 6; x += 17) { g.fillStyle = "#ffffff18"; g.fillRect(x, s.y + 17 + x % 11, 7, 4); }
+    g.fillStyle = grad(s.y - 3, s.y + 14, "#ffffff", "#a9c4e6");
+    g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x + s.w, s.y);
+    for (let x = s.x + s.w; x > s.x; x -= 20) g.quadraticCurveTo(x - 10, s.y + 20, Math.max(s.x, x - 20), s.y + 9);
+    g.fill();
   }
-  g.font = "26px serif"; g.textBaseline = "top";
-  for (const f of gifts) g.fillText("🎁", f.x, f.y);
-  g.font = "36px serif";
-  for (const f of foes) g.fillText("⛄", f.x - 4, 274);
-  g.font = "110px serif"; g.fillText("🎄", 3050, 195);
-  g.imageSmoothingEnabled = false; g.drawImage(avatar, p.x - 2, p.y - 17, 34, 65);
+  for (const f of gifts) {
+    orb(f.x + 13, f.y + 13, 30, "#ffd27a55");
+    g.fillStyle = grad(f.y, f.y + 26, "#ff5a66", "#8f1220"); g.fillRect(f.x, f.y + 4, 26, 22);
+    g.fillStyle = "#ffd978"; g.fillRect(f.x + 10, f.y + 4, 6, 22); g.fillRect(f.x - 2, f.y + 2, 30, 6);
+  }
+  for (const f of foes) g.drawImage(snowman, f.x - 6, 260, 42, 56);
+  for (let i = 0; i < 4; i++) {
+    g.fillStyle = grad(150 + i * 32, 210 + i * 32, "#2f7d55", "#0c3322");
+    g.beginPath(); g.moveTo(3100, 150 + i * 30); g.lineTo(3135 + i * 14, 212 + i * 32); g.lineTo(3065 - i * 14, 212 + i * 32); g.fill();
+    for (let j = -1; j < 2; j++) orb(3100 + j * (14 + i * 8), 200 + i * 30, 7, ["#ff4d5e", "#ffd27a", "#6db3ff"][j + 1]);
+  }
+  orb(3100, 148, 20, "#fff3a0");
+  g.imageSmoothingEnabled = false; g.drawImage(avatar, p.x - 2, p.y - 17, 34, 65); g.imageSmoothingEnabled = true;
   g.restore();
-  g.fillStyle = "#ffb347"; g.font = "bold 20px Cairo"; g.fillText("🎁 " + score, 14, 12);
+  g.fillStyle = "#fff"; g.font = "bold 20px Cairo"; g.textBaseline = "top"; g.fillText("🎁 " + score, 14, 12);
 }
 let last = 0, lag = 0;
 function loop(t) {
@@ -135,11 +154,11 @@ function finish() {
   show("end");
   const photo = $("#photo"); photo.hidden = true; photo.removeAttribute("src");
   const chars = [...CONFIG.letter], out = $("#letter");
-  let i = 0; out.textContent = "";
+  let i = 0; out.textContent = ""; out.classList.remove("done");
   clearInterval(finish.timer);
   finish.timer = setInterval(() => {
     out.textContent += chars[i++] ?? "";
-    if (i >= chars.length) { clearInterval(finish.timer); photo.hidden = false; photo.src = CONFIG.photo; }
+    if (i >= chars.length) { clearInterval(finish.timer); out.classList.add("done"); photo.hidden = false; photo.src = CONFIG.photo; }
   }, 55);
 }
 $("#start").onclick = e => { e.target.blur(); startGame(); };
@@ -147,7 +166,7 @@ $("#start").onclick = e => { e.target.blur(); startGame(); };
 /* الموسيقى */
 const audio = Object.assign(new Audio(CONFIG.music || "music.mp3"), { loop: true, volume: .5 }), musicBtn = $("#music");
 musicBtn.hidden = false;
-const icon = () => musicBtn.textContent = audio.paused ? "🔇" : "🔊";
+const icon = () => { musicBtn.textContent = audio.paused ? "🔇" : "🔊"; document.documentElement.classList.toggle("playing", !audio.paused); };
 audio.onplay = audio.onpause = icon;
 musicBtn.onclick = () => { audio.paused ? audio.play() : audio.pause(); musicBtn.blur(); };
 // بيحاول يشتغل لوحده، ولو المتصفح منعه بتظهر شاشة دخول بضغطة واحدة
