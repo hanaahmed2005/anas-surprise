@@ -1,0 +1,63 @@
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+:root{--night:#0f1b3d;--pine:#1f6f5c;--blue:#2f7de0;--gold:#ffd27a;--snow:#f4f8ff}
+body{min-height:100vh;display:grid;place-items:center;padding:56px 14px;font-family:Cairo,sans-serif;color:var(--snow);text-align:center;overflow-x:hidden;background:radial-gradient(ellipse at 50% 110%,var(--pine),var(--night) 60%) fixed}
+#snow{position:fixed;inset:0;pointer-events:none}
+main{position:relative;width:min(720px,100%)}
+.panel{display:flex;flex-direction:column;align-items:center;gap:16px}
+h1{font-family:'Mountains of Christmas',Cairo,serif;color:var(--gold);font-size:clamp(1.8rem,5vw,3rem);line-height:1.2}
+#clock{font-size:clamp(2.2rem,9vw,4.5rem);font-weight:900;font-variant-numeric:tabular-nums}
+#bubble{background:#fff8e7;color:#24103f;font-weight:900;padding:8px 18px;border-radius:16px}
+#buddy{image-rendering:pixelated;margin-top:-10px}
+#game{width:100%;border-radius:14px;image-rendering:pixelated;touch-action:none}
+button{font:900 1.1rem Cairo,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:99px;padding:12px 28px;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-3px);box-shadow:0 8px 24px #2f7de088}
+#pad{display:flex;gap:16px;user-select:none;touch-action:none}
+#music,#preview{position:fixed;z-index:2}
+#music{bottom:14px;left:14px}
+#preview{top:6px}
+#preview button{font-size:.75rem;padding:5px 10px;margin:3px}
+#photo{max-width:min(100%,380px);border:10px solid #fff8e7;border-radius:8px;box-shadow:8px 10px 0 #120724;rotate:-2deg}
+#letter{white-space:pre-wrap;line-height:2;font-size:1.1rem;min-height:8em}
+
+.scene{height:220px;perspective:800px;display:grid;place-items:center}
+.gift{position:relative;width:130px;height:130px;transform-style:preserve-3d;animation:spin 14s linear infinite}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.cube,.lid{position:absolute;inset:0;transform-style:preserve-3d}
+.gift i{position:absolute;inset:0;background:linear-gradient(90deg,var(--blue) 42%,var(--gold) 42% 58%,var(--blue) 58%);border:1px solid #0003}
+.cube .f{transform:translateZ(65px)}.cube .b{transform:rotateY(180deg) translateZ(65px)}
+.cube .l{transform:rotateY(-90deg) translateZ(65px)}.cube .r{transform:rotateY(90deg) translateZ(65px)}
+.cube .d{transform:rotateX(-90deg) translateZ(65px)}
+.lid{transition:transform 1.6s cubic-bezier(.3,1.5,.5,1)}
+.lid i{inset:auto;width:142px;height:32px;left:-6px;top:-10px}
+.lid .f{transform:translateZ(71px)}.lid .b{transform:rotateY(180deg) translateZ(71px)}
+.lid .l{transform:rotateY(-90deg) translateZ(71px)}.lid .r{transform:rotateY(90deg) translateZ(71px)}
+.lid .top{height:142px;top:-81px;transform:rotateX(90deg)}
+.lid span{position:absolute;top:-58px;width:100%;font-size:3rem}
+.open .lid{transform:translateY(-110px) rotateZ(25deg) rotateX(30deg)}
+#cursor{position:fixed;z-index:9;pointer-events:none;font-size:26px;translate:-50% -50%;display:none}
+#cursor.big{scale:1.8}
+@media(pointer:fine){#cursor{display:block}body,button{cursor:none}}
+
+/* زينة */
+#decor{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#lights{display:flex;justify-content:space-around;border-top:3px solid #1d8a5a}
+#lights b{width:12px;height:18px;border-radius:50%;margin-top:2px;color:#ff4d5e;background:currentColor;box-shadow:0 0 14px 4px currentColor;animation:blink 1.2s infinite alternate}
+#lights b:nth-child(4n+2){color:#ffd27a;animation-delay:-.3s}
+#lights b:nth-child(4n+3){color:#5ff0c0;animation-delay:-.6s}
+#lights b:nth-child(4n){color:#6db3ff;animation-delay:-.9s}
+@keyframes blink{to{opacity:.35}}
+#decor i{position:absolute;font-style:normal;font-size:clamp(20px,5vw,40px);animation:float 4s ease-in-out infinite alternate}
+@keyframes float{to{translate:0 -18px;rotate:15deg}}
+#trees{position:absolute;inset:auto 0 0;height:160px;background:radial-gradient(70% 45px at 50% 100%,#fff 98%,#0000)}
+#trees span{position:absolute;bottom:6px;font-size:40px;line-height:1}
+body{padding-bottom:120px}
+@media(max-width:700px){#decor i{opacity:.5}}
+
+/* شكل واقعي */
+body{background:radial-gradient(circle at 82% 16%,#fffbe8 0 34px,#fff6c955 38px,#0000 130px),linear-gradient(#050b1f,#14305a 60%,#4a6d99) fixed}
+#trees{height:clamp(150px,30vh,300px);background:url(images/scene.svg) center bottom/auto 100% repeat-x}
+#bubble{position:relative;margin-bottom:8px;font:900 1.4rem Cairo,sans-serif;box-shadow:0 8px 24px #0006}
+#bubble::after{content:"";position:absolute;top:100%;left:calc(50% - 10px);border:10px solid #0000;border-top-color:#fff8e7}
+
+#letter{unicode-bidi:plaintext;text-align:start;width:100%;background:#081330cc;padding:20px;border-radius:16px}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Anas 🎄</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;900&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div id="decor" aria-hidden="true"><div id="lights"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div id="trees"></div></div><div id="cursor">❄</div>
+<div id="preview" hidden></div>
+<button id="music" hidden>🔇</button>
+<main>
+  <section id="waiting" class="panel">
+    <div id="bubble" dir="ltr">HI ANAS!</div>
+    <div class="scene"><div class="gift" id="gift"><div class="cube"><i class="f"></i><i class="b"></i><i class="l"></i><i class="r"></i><i class="d"></i></div><div class="lid"><i class="top"></i><i class="f"></i><i class="b"></i><i class="l"></i><i class="r"></i><span>⭐</span></div></div></div>
+    <canvas id="buddy" width="150" height="190"></canvas>
+    <h1 dir="ltr" id="headline">Something special is waiting for you, Anas.</h1>
+    <div id="clock" dir="ltr"></div>
+    <button class="btn" id="start" hidden>يلا نلعب 🎮</button>
+  </section>
+  <section id="play" class="panel" hidden>
+    <p>وصّل لشجرة الكريسماس! الأسهم للحركة و Space للنط، ونط فوق رجل التلج</p>
+    <canvas id="game" width="640" height="360"></canvas>
+    <div id="pad" dir="ltr"><button data-k="left">◀</button><button data-k="right">▶</button><button data-k="jump">▲</button></div>
+  </section>
+  <section id="end" class="panel" hidden>
+    <p id="letter"></p>
+    <img id="photo" alt="صورتنا" onerror="this.hidden=true">
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
