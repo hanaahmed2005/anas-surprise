@@ -123,3 +123,22 @@ body.end::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:non
 #end #letter.done::after{content:"H & A";position:absolute;left:auto;right:28px;bottom:-26px;translate:none;rotate:-10deg;width:82px;height:80px;line-height:80px;text-align:center;
   font:700 19px/80px Georgia,serif;color:#f7c9c4;text-shadow:0 -1px 1px #4a050d;direction:ltr;border-radius:47% 53% 45% 55%/55% 46% 54% 45%;
   background:radial-gradient(circle at 35% 30%,#d94a55,#9c1424 55%,#6e0814);box-shadow:0 5px 9px #0008,inset 0 0 0 7px #8d1020,inset 0 0 0 9px #e0646e88}
+
+/* لعبة بملء الشاشة وألعاب نارية */
+#fx{position:fixed;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
+#play.panel{position:fixed;inset:0;z-index:4;width:100%;height:100%;padding:0}
+#play #game{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+#play p{position:absolute;top:8px;inset-inline:0;font-size:.85rem;text-shadow:0 1px 4px #000;pointer-events:none}
+#play #pad{position:absolute;bottom:18px;inset-inline:0;justify-content:center}
+#play #pad button{min-width:68px;min-height:56px;opacity:.85}
+#preview{z-index:10}
+
+/* كراكتر أوضح + ترابيزة */
+#waiting #buddy{height:clamp(150px,27vh,260px);filter:drop-shadow(0 0 8px #fff8)}
+#table{position:fixed;left:50%;translate:-50% 0;bottom:6px;z-index:-1;pointer-events:none;width:clamp(190px,30vw,370px);aspect-ratio:400/270;background:url(images/table.svg) center/contain no-repeat}
+body.end{padding:105px 12px clamp(140px,28vh,260px)}
+#end.panel{height:calc(100vh - 105px - clamp(140px,28vh,260px));height:calc(100dvh - 105px - clamp(140px,28vh,260px));overflow-y:auto;justify-content:flex-start;padding:4px 10px}
+#end.panel>*{flex-shrink:0}
+#end #letter{min-height:220px}
+/* الرسالة بطولها */
+#end.panel{height:auto;overflow:visible}
